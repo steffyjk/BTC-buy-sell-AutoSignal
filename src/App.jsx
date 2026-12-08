@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Chart from './components/Chart';
+import AllInOne from './components/AllInOne';
 import Controls from './components/Controls';
 import SignalLog from './components/SignalLog';
 import PaperTrading from './components/PaperTrading';
@@ -106,6 +107,7 @@ function App() {
   const [currentEMAs, setCurrentEMAs] = useState([]);
   const [currentRSI, setCurrentRSI] = useState(null);
   const [connected, setConnected] = useState(false);
+  const [view, setView] = useState('bot');
 
   // RSI settings
   const [rsiEnabled, setRsiEnabled] = useState(false);
@@ -325,13 +327,18 @@ function App() {
   return (
     <div className={`app ${themeConfig.className}`}>
       <header className="header">
-        <button
-          type="button"
-          className="theme-toggle"
-          onClick={() => setTheme((prev) => (prev === 'white' ? 'black' : 'white'))}
-        >
-          {theme === 'white' ? 'NIGHT' : 'DAY'}
-        </button>
+        <div className="header-actions">
+          <button type="button" className="theme-toggle" onClick={() => setView('allinone')}>
+            AllInOne
+          </button>
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme((prev) => (prev === 'white' ? 'black' : 'white'))}
+          >
+            {theme === 'white' ? 'NIGHT' : 'DAY'}
+          </button>
+        </div>
         <h1>BTC Signal Bot</h1>
         <span className="subtitle">Real-time BTC/USDT Trading Signals</span>
       </header>
@@ -373,6 +380,15 @@ function App() {
         <p>Data from Binance | {emaPeriods.length === 1 ? 'Price Cross' : 'EMA Cross'}{rsiEnabled ? ' + RSI Filter' : ''}</p>
         <p className="disclaimer">For educational purposes only. Not financial advice. Trade at your own risk.</p>
       </footer>
+
+      {view === 'allinone' && (
+        <AllInOne
+          themeName={theme}
+          theme={themeConfig.chart}
+          onClose={() => setView('bot')}
+          onToggleTheme={() => setTheme((prev) => (prev === 'white' ? 'black' : 'white'))}
+        />
+      )}
     </div>
   );
 }

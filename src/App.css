@@ -93,10 +93,16 @@ body {
   position: relative;
 }
 
-.theme-toggle {
+.header-actions {
   position: absolute;
   top: 0;
   right: 0;
+  display: flex;
+  gap: 8px;
+  z-index: 1;
+}
+
+.theme-toggle {
   padding: 8px 16px;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
@@ -799,6 +805,132 @@ body {
   font-style: italic;
 }
 
+/* ==================== ALL IN ONE VIEW ==================== */
+.allinone-view {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.allinone-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.allinone-heading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.allinone-heading h2 {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--text-strong);
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.allinone-heading span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.allinone-ranges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.range-btn {
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.range-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-strong);
+}
+
+.range-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.allinone-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.legend-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-name {
+  color: var(--text-muted);
+}
+
+.legend-value {
+  font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.legend-value.up { color: var(--buy); }
+.legend-value.down { color: var(--sell); }
+
+.allinone-chart {
+  flex: 1;
+  min-height: 240px;
+  width: 100%;
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 8px;
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+.allinone-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
 /* ==================== SCROLLBARS ==================== */
 .signal-list::-webkit-scrollbar,
 .trade-list::-webkit-scrollbar {
@@ -915,11 +1047,43 @@ body {
     padding-top: 40px;
   }
 
-  .theme-toggle {
+  .header-actions {
     top: 0;
     right: 0;
+  }
+
+  .theme-toggle {
     padding: 6px 12px;
     font-size: 10px;
+  }
+
+  .allinone-view {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .allinone-heading span {
+    display: none;
+  }
+
+  .allinone-ranges {
+    order: 4;
+    width: 100%;
+  }
+
+  .range-btn {
+    flex: 1;
+    padding: 8px 6px;
+  }
+
+  .allinone-chart {
+    min-height: 200px;
+    padding: 4px;
+  }
+
+  .legend-chip {
+    padding: 5px 9px;
+    font-size: 11px;
   }
 
   .controls {
